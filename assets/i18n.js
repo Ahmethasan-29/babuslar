@@ -202,8 +202,8 @@ const EN = {
   "Şampiyonlar · Eşyalar": "Champions · Items",
   "Tüm şampiyonların pasifleri, Q/W/E/R yetenekleri ve eşyalar.": "Every champion's passive, Q/W/E/R abilities and items.",
   "Haritalar · İnfolar · Smoke videoları": "Maps · Callouts · Smoke videos",
-  "10 harita (güncel havuzdaki Cache dahil): radar üzerinde infolar; A, B ve Orta için smoke, flash, molotof ve el bombası videoları.":
-    "10 maps (including Cache from the current pool): callouts on the radar; smoke, flash, molotov and HE grenade videos for A, B and Mid.",
+  "11 harita (güncel havuzdaki Cache ve geri dönen Cobblestone dahil): radar üzerinde infolar; A, B ve Orta için smoke, flash, molotof ve el bombası videoları.":
+    "11 maps (including Cache from the current pool and the returning Cobblestone): callouts on the radar; smoke, flash, molotov and HE grenade videos for A, B and Mid.",
   "Ajanlar · Haritalar · İnfolar": "Agents · Maps · Callouts",
   "Tüm ajanların yetenekleri ve rekabetçi haritalar: radar üzerinde infolar.": "Every agent's abilities and the competitive maps with callouts on the radar.",
   "Katiller · Survivor'lar · Perkler · Haritalar": "Killers · Survivors · Perks · Maps",
@@ -313,6 +313,17 @@ const EN = {
   "Gökdelen inşaatı. İki kat; A Ramp ve Mid'deki Elevator kontrolü önemli.": "A skyscraper construction site. Two floors; A Ramp and Mid Elevator control matter.",
   // CS2 atış adları
   "A Ramp flash'ı": "A Ramp flash",
+  "Karlı bir kale. Kasım 2026'da CS2'ye döndü; resmî maçlarda oynanıyor ama güncel rekabetçi havuzda değil.": "A snowy castle. It returned to CS2 in November 2026; it's in official matchmaking but not in the current Active Duty pool.",
+  "Bu haritanın infoları henüz eklenmedi. Radarda doğuş yerleri ve bomba bölgeleri gösteriliyor.": "Callouts for this map haven't been added yet. The radar shows spawns and bombsites.",
+  "A Site molotofları": "A Site molotovs",
+  "A Site flash'ları": "A Site flashes",
+  "B Boost molotofu": "B Boost molotov",
+  "Hut molotofu": "Hut molotov",
+  "Ninja molotofu": "Ninja molotov",
+  "Back Corner molotofu": "Back Corner molotov",
+  "Drop Room molotofu": "Drop Room molotov",
+  "Lurk flash'ı": "Lurk flash",
+  "Drop Window flash'ları": "Drop Window flashes",
   "A bölgesi flash'ı": "A site flash",
   "A bölgesi molotofu": "A site molotov",
   "A bölgesi smoke (T doğuşundan)": "A site smoke (from T spawn)",

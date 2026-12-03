@@ -195,6 +195,7 @@ function calloutPanel() {
     "div",
     { class: "build-card map-panel" },
     el("h3", {}, "İnfolar"),
+    map.callouts.length ? null : el("p", { class: "tile-sub" }, "Bu haritanın infoları henüz eklenmedi. Radarda doğuş yerleri ve bomba bölgeleri gösteriliyor."),
     el(
       "ul",
       { class: "callout-list" },
