@@ -38,10 +38,11 @@ function Strip([string]$t) { ((($t -replace '<[^>]+>', '') -replace "'{2,}", '')
 
 # ---------------------------------------------------------------- Kahramanlar
 Write-Host "Kahramanlar…"
-$heroTitles = @(Category-Members "Heroes (Darkest Dungeon II)" | Where-Object { $_ -match '\(Darkest Dungeon II\)$' -and $_ -notmatch '^Heroes ' })
+# Kahraman listesi wikinin bilgi tablosundan (HeroStats2Info) alınır: kahraman sayfaları artık kategoride değil.
+$heroInfo = Cargo "HeroStats2Info" "name,article,image,icon" ""
+$heroTitles = @($heroInfo | Where-Object { $_.article -match '\(Darkest Dungeon II\)$' } | ForEach-Object { $_.article } | Sort-Object -Unique)
 $heroText = Get-Wikitext $heroTitles
 $heroStats = Cargo "HeroStats2" "_pageName,name,hp,speed,stun,move,blight,bleed,burn,disease,debuff,deathblow" ""
-$heroInfo = Cargo "HeroStats2Info" "name,article,image,icon" ""
 
 $heroes = @()
 foreach ($title in $heroTitles) {
@@ -55,7 +56,7 @@ foreach ($title in $heroTitles) {
   $crossroads = $quotes | Where-Object { $_["2"] -match 'Crossroads' } | Select-Object -First 1
   # Açıklama bölümündeki etiketler: "*FRONT RANK", "*DURABLE"…
   $tags = @()
-  if ($w -match '(?s)==\s*Description\s*==(.*?)\n==') { $tags = @(($Matches[1] -split "`n") | Where-Object { $_ -match '^\*\s*[A-Z]' } | ForEach-Object { ($_ -replace '^\*\s*', '').Trim() }) }
+  if ($w -match '(?s)==\s*(?:Class )?Description\s*==(.*?)\n==') { $tags = @(($Matches[1] -split "`n") | Where-Object { $_ -match '^\*\s*[A-Z]' } | ForEach-Object { ($_ -replace '^\*\s*', '').Trim() }) }
   # Yollar (Path): PathSkillsTable başlıkları ve kısa açıklamaları.
   $paths = @()
   $pst = (Get-Templates $w "PathSkillsTable")[0]
@@ -113,7 +114,8 @@ function Parse-ItemTemplate([string]$w, [string]$tplName) {
   for ($i = 1; $i -lt 40; $i++) {
     if (-not $t["trinket$i"]) { continue }
     $head = $t["trinket$i"]
-    $nm = if ($head -match "item-nameline-dd2[^>]*>\s*'''(.+?)'''") { $Matches[1] } elseif ($head -match '\{\{color\|\{\{Item Name\}\}\|([^}]+)\}\}') { $Matches[1] } else { Strip $head }
+    # Bazı şablonlarda adın kapanış kesmeleri eksik ("'''Ad</span>").
+    $nm = if ($head -match "item-nameline-dd2[^>]*>\s*'''(.+?)(?:'''|</span>)") { $Matches[1] } elseif ($head -match '\{\{color\|\{\{Item Name\}\}\|([^}]+)\}\}') { $Matches[1] } else { Strip $head }
     $rarity = if ($head -match 'class="trinket-([a-z]+)-dd2"[^>]*>([^<]+)<') { $Matches[2].Trim() } else { "" }
     $cost = if ($head -match '\{\{(Bauble|Relic)\|(\d+)\}\}') { "$($Matches[2]) $($Matches[1])" } elseif ($head -match "'''(\d+)'''\s*\{\{(Bauble|Relic)") { "$($Matches[1]) $($Matches[2])" } else { "" }
     $stack = if ($head -match 'Stacks (\d+)') { $Matches[1] } else { "" }

@@ -186,7 +186,7 @@ const GAMES = [
       dataSection("eldenring/data.js", "ER", "classes", "Başlangıç sınıfları"),
     ],
   },
-  { name: "Age of Empires", sections: [dataSection("aoe1/data.js", "AOEW", "civs", "Medeniyetler")] },
+  { name: "Age of Empires", sections: [dataSection("aoe1/data.js", "AOEW", "civs", "Medeniyetler", true)] },
   {
     name: "Age of Empires II",
     sections: [
@@ -195,7 +195,7 @@ const GAMES = [
       dataSection("aoe2/data.js", "AOE2", "techs", "Teknolojiler", true),
     ],
   },
-  { name: "Age of Empires III", sections: [dataSection("aoe3/data.js", "AOEW", "civs", "Medeniyetler")] },
+  { name: "Age of Empires III", sections: [dataSection("aoe3/data.js", "AOEW", "civs", "Medeniyetler", true)] },
   {
     name: "Age of Empires IV",
     sections: [
@@ -204,7 +204,7 @@ const GAMES = [
       dataSection("aoe4/data.js", "AOE4", "techs", "Teknolojiler", true),
     ],
   },
-  { name: "Age of Mythology", sections: [dataSection("aom/data.js", "AOEW", "civs", "Ana tanrılar")] },
+  { name: "Age of Mythology", sections: [dataSection("aom/data.js", "AOEW", "civs", "Ana tanrılar", true)] },
   {
     name: "Company of Heroes 3",
     sections: [

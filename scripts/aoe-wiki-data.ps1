@@ -35,11 +35,13 @@ function Plain([string]$t) {
       })
     if ($t -eq $before) { break }
   }
+  # Çok satırlı {{Details|…}} kutuları satır satır okununca yarım kalır: açılış/kapanış atılır, içi madde olarak kalır.
+  $t = $t -replace '\{\{\s*#ifeq:[^|{}]*\|[^|{}]*\|([^|{}]*)\|[^{}]*\}\}', '$1' -replace '\{\{\s*Details\s*\|', ''
   # {{tt|*|…}} dipnot işaretleri ("Yoruk*") atılır.
   $t = $t -replace '(?<=[\w\).%])\*', ''
-  $t = $t -replace '\{\{[^{}]*\}\}', ''
+  $t = $t -replace '\{\{[^{}]*\}\}', '' -replace '\{\{|\}\}', ''
   $t = $t -replace '\[\[File:[^\]]*\]\]', ''
-  $t = $t -replace '\[\[(?:[^\]|]*\|)?([^\]]+)\]\]', '$1'
+  $t = $t -replace '\[\[(?:[^\]|]*\|)?([^\]]+)\]\]', '$1' -replace '\[\[', ''
   $t = $t -replace '\[https?://\S+\s+([^\]]+)\]', '$1'
   $t = $t -replace "'{2,}", '' -replace '<br\s*/?>', "`n" -replace '<[^>]+>', '' -replace '&nbsp;', ' ' -replace '&amp;', '&'
   (($t -split "`n" | ForEach-Object { ($_ -replace '^\s*[\*:#]+\s*', '' -replace '[ \t]+', ' ').Trim() } | Where-Object { $_ }) -join "`n")
