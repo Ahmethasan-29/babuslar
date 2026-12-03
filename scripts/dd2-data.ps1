@@ -38,10 +38,11 @@ function Strip([string]$t) { ((($t -replace '<[^>]+>', '') -replace "'{2,}", '')
 
 # ---------------------------------------------------------------- Kahramanlar
 Write-Host "Kahramanlar…"
-$heroTitles = @(Category-Members "Heroes (Darkest Dungeon II)" | Where-Object { $_ -match '\(Darkest Dungeon II\)$' -and $_ -notmatch '^Heroes ' })
+# Kahraman listesi wikinin bilgi tablosundan (HeroStats2Info) alınır: kahraman sayfaları artık kategoride değil.
+$heroInfo = Cargo "HeroStats2Info" "name,article,image,icon" ""
+$heroTitles = @($heroInfo | Where-Object { $_.article -match '\(Darkest Dungeon II\)$' } | ForEach-Object { $_.article } | Sort-Object -Unique)
 $heroText = Get-Wikitext $heroTitles
 $heroStats = Cargo "HeroStats2" "_pageName,name,hp,speed,stun,move,blight,bleed,burn,disease,debuff,deathblow" ""
-$heroInfo = Cargo "HeroStats2Info" "name,article,image,icon" ""
 
 $heroes = @()
 foreach ($title in $heroTitles) {
@@ -55,7 +56,7 @@ foreach ($title in $heroTitles) {
   $crossroads = $quotes | Where-Object { $_["2"] -match 'Crossroads' } | Select-Object -First 1
   # Açıklama bölümündeki etiketler: "*FRONT RANK", "*DURABLE"…
   $tags = @()
-  if ($w -match '(?s)==\s*Description\s*==(.*?)\n==') { $tags = @(($Matches[1] -split "`n") | Where-Object { $_ -match '^\*\s*[A-Z]' } | ForEach-Object { ($_ -replace '^\*\s*', '').Trim() }) }
+  if ($w -match '(?s)==\s*(?:Class )?Description\s*==(.*?)\n==') { $tags = @(($Matches[1] -split "`n") | Where-Object { $_ -match '^\*\s*[A-Z]' } | ForEach-Object { ($_ -replace '^\*\s*', '').Trim() }) }
   # Yollar (Path): PathSkillsTable başlıkları ve kısa açıklamaları.
   $paths = @()
   $pst = (Get-Templates $w "PathSkillsTable")[0]

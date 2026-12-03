@@ -24,7 +24,7 @@ function render() {
       "div",
       { class: "dd-hero-info" },
       el("h1", {}, hero.name),
-      hero.tags.length ? el("div", { class: "tags" }, hero.tags.map((t) => el("span", { class: "badge" }, t))) : null,
+      hero.tags.length ? el("div", { class: "tags" }, hero.tags.map((t) => el("span", { class: "badge" }, IS_EN ? t : DKD2_TAGS[t] || t))) : null,
       hero.quote ? el("p", { class: "dd-quote" }, `“${ddText2("heroes", hero.name, "quote", hero.quote)}”`) : null,
       hero.description ? el("p", { class: "dd-intro" }, ddText2("heroes", hero.name, "description", hero.description)) : null,
       hero.stats ? el("div", { class: "dd-stats" }, stat("Can (HP)", hero.stats.hp), stat("SPD", hero.stats.spd)) : null,
