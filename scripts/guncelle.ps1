@@ -15,6 +15,9 @@ $games = @(
   @{ name = "Company of Heroes 3"; script = "coh3-data.ps1"; dir = "coh3"; const = "COH" }
   @{ name = "Age of Empires II"; script = "aoe2-data.ps1"; dir = "aoe2"; const = "AOE2" }
   @{ name = "Age of Empires IV"; script = "aoe4-data.ps1"; dir = "aoe4"; const = "AOE4" }
+  @{ name = "Age of Empires"; script = "aoe-wiki-data.ps1"; args = @{ Game = "AOE1" }; dir = "aoe1"; const = "AOEW" }
+  @{ name = "Age of Empires III"; script = "aoe-wiki-data.ps1"; args = @{ Game = "AOE3" }; dir = "aoe3"; const = "AOEW" }
+  @{ name = "Age of Mythology"; script = "aoe-wiki-data.ps1"; args = @{ Game = "AOM" }; dir = "aom"; const = "AOEW" }
   @{ name = "Risk of Rain 2"; script = "ror2-data.ps1"; dir = "ror2"; const = "REHBER" }
   @{ name = "Risk of Rain Returns"; script = "ror-classic-data.ps1"; args = @{ Game = "RORR" }; dir = "rorr"; const = "REHBER" }
   @{ name = "Bloons TD Battles 2"; script = "btd-classic-data.ps1"; args = @{ Game = "BTDB2" }; dir = "btdb2"; const = "REHBER" }
