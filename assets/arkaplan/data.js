@@ -31,9 +31,9 @@ const ARKAPLAN = [
     {
         "game":  "Rainbow Six Siege",
         "href":  "r6/",
-        "src":  "https://video.akamai.steamstatic.com/store_trailers/359550/1888613436/b543c846a1f5bd39e4b790745ee5426f0b9b1423/1788250020/hls_264_2_video.m3u8",
-        "poster":  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257348863/677073312765855b5295c8629dc0924df67e1b3f/movie_600x337.jpg",
-        "start":  23
+        "src":  "https://video.akamai.steamstatic.com/store_trailers/359550/296023828/49280047483033e105591334894d9da2cd163019/1795770519/hls_264_2_video.m3u8",
+        "poster":  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257348863/c372390fd1ddb97d14628de3fc98b9e428ba1348/movie_600x337.jpg",
+        "start":  30
     },
     {
         "game":  "Mount \u0026 Blade II: Bannerlord",
