@@ -60,6 +60,7 @@ const ALIASES = {
   "ets2/": "ets ets2 euro truck simulator tir kamyon",
   "wot/": "wot world tanks tank",
   "tww3/": "tw tww3 total war warhammer 3 iii",
+  "gta6/": "gta gta6 gta 6 gta vi grand theft auto 6 vi vice city leonida",
 };
 
 // Büyük/küçük harf ve Türkçe karakter farkı gözetmez ("sampiyon" = "Şampiyon").

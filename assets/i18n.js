@@ -22,8 +22,8 @@ document.documentElement.lang = SITE_LANG;
 // Dosya sayfanın betiklerinden önce yüklenir; ortak şablon (rehber.js) veriyi çizerken, diğer sayfalarda metin düğümleri çevrilir.
 // Çevirisi olan oyun klasörleri ve önbellek sürümü (yeni çeviri eklenince sürüm artırılır).
 // Klasör → yüklenecek sözlük klasörleri (aynı metinleri paylaşan oyunlar birbirinin sözlüğünü de kullanır).
-const CEVIRI_DIRS = { "megabonk/": ["megabonk/"], "ets2/": ["ets2/"], "ror1/": ["ror1/"], "rorr/": ["ror1/", "rorr/"], "ror2/": ["ror1/", "rorr/", "ror2/"], "btd4/": ["btd4/"], "btd5/": ["btd5/"], "btdb2/": ["btdb2/"], "btd6/": ["btd6/"], "dd/1/": ["dd/1/"], "dd/2/": ["dd/2/"], "pz/": ["pz/"], "brotato/": ["brotato/"], "bf1/": ["bf/"], "bf2/": ["bf/"], "bf3/": ["bf/"], "bf4/": ["bf/"], "bfv/": ["bf/"], "bf6/": ["bf/"] };
-const CEVIRI_VERSION = "10";
+const CEVIRI_DIRS = { "gta6/": ["gta6/"], "megabonk/": ["megabonk/"], "ets2/": ["ets2/"], "ror1/": ["ror1/"], "rorr/": ["ror1/", "rorr/"], "ror2/": ["ror1/", "rorr/", "ror2/"], "btd4/": ["btd4/"], "btd5/": ["btd5/"], "btdb2/": ["btdb2/"], "btd6/": ["btd6/"], "dd/1/": ["dd/1/"], "dd/2/": ["dd/2/"], "pz/": ["pz/"], "brotato/": ["brotato/"], "bf1/": ["bf/"], "bf2/": ["bf/"], "bf3/": ["bf/"], "bf4/": ["bf/"], "bfv/": ["bf/"], "bf6/": ["bf/"] };
+const CEVIRI_VERSION = "11";
 const TR_MAP = new Map();
 const trKey = (s) => String(s).replace(/\s+/g, " ").trim();
 function CEVIRI(dict) {

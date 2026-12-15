@@ -77,7 +77,7 @@ function itemCard(item, section) {
     el(
       "div",
       {},
-      el("h3", {}, item.name),
+      el("h3", {}, tx(item.name)),
       item.sub || group ? el("p", { class: "tile-sub" }, [group ? el("span", { class: "rh-group" }, tx(group.label)) : null, item.sub ? tx(item.sub) : null].filter(Boolean).flatMap((x, i) => (i ? [" · ", x] : [x]))) : null
     )
   );
@@ -112,7 +112,7 @@ function sectionPage(section) {
   const list = document.getElementById("list");
   const count = document.getElementById("count");
   const items = section.items;
-  const textOf = (x) => [x.name, plain(tx(x.desc)), x.quote, tx(x.sub), ...(x.tags || []), ...(x.stats || []).map(([, v]) => tx(v))].join(" ");
+  const textOf = (x) => [tx(x.name), plain(tx(x.desc)), x.quote, tx(x.sub), ...(x.tags || []), ...(x.stats || []).map(([, v]) => tx(v))].join(" ");
 
   const chips = (box, defs, current, set, test) => {
     const used = (Array.isArray(defs) ? defs : []).filter((d) => items.some((x) => test(x, d.id)));
