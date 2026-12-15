@@ -224,6 +224,7 @@ const GAMES = [
   rehber("Euro Truck Simulator 2", "ets2", ["Tırlar", "Bayiler", "Garajlar", "DLC'ler"], true),
   rehber("World of Tanks", "wot", ["Tanklar"], true),
   rehber("Total War: Warhammer III", "tww3", ["Birimler ve lordlar"], true),
+  rehber("Grand Theft Auto VI", "gta6", ["Gizli silahlar", "Silahlar", "Sırlar ve gizemler", "Kasa ve kapı şifreleri", "Hileler", "Başarımlar", "Karakterler", "Araçlar", "Bölgeler"], true),
 ];
 
 // Kart görselleri (sitenin ana sayfasındakilerle aynı) ve adreslerde kullanılan kısa adlar.
@@ -268,6 +269,7 @@ const GAME_INFO = {
   "Euro Truck Simulator 2": { id: "ets2", image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/library_hero.jpg" },
   "World of Tanks": { id: "wot", image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1407200/library_hero.jpg" },
   "Total War: Warhammer III": { id: "tww3", image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1142710/library_hero.jpg" },
+  "Grand Theft Auto VI": { id: "gta6", image: "https://static.wikia.nocookie.net/gtawiki/images/c/c4/OfficialScreenshots-GTAVI-PromotionalWebsite-JasonDuval-SS1.jpg/revision/latest/scale-to-width-down/1280" },
   "Age of Empires IV": { id: "aoe4", image: "https://static.wikia.nocookie.net/ageofempires/images/b/b2/AoE4_Wallpaper_X1.jpg/revision/latest/scale-to-width-down/800" },
   "Company of Heroes 3": { id: "coh3", image: "https://cdn.coh3stats.com/export_flatten/paratroopers_us_wide.webp" },
 };
